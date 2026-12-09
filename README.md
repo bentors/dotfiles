@@ -193,7 +193,9 @@ and `/plugin install ponytail@ponytail`.
 Credentials, history, memory and machine-specific hooks are never committed.
 
 - `.claude/agents/`: subagents with a pinned model per role (`implementer`,
-  `test-runner`, `code-searcher`, `reviewer`, `security-reviewer`, `doc-writer`).
+  `test-runner`, `code-searcher`, `reviewer`, `security-reviewer`, `doc-writer`,
+  `migration-reviewer`, `perf-reviewer`, `debugger`, `ui-checker`; the last one
+  uses the session's browser tools).
   `stow` links them file by file.
 - `.claude/hooks/git-guard.py`: `PreToolUse` hook on Bash that blocks pushes to
   `main`/`master`, AI attribution trailers, `git checkout -b <name> origin/...`
