@@ -160,7 +160,7 @@ Exit code 0 → merges cleanly. Non-zero → it lists conflicting files. If ther
 
 **e. Run the project's checks** if they exist (tests, lint, typecheck, build — find them in `package.json`, `Makefile`, `pyproject.toml`, CI config). Report real output; don't claim passing without running.
 
-**f. Report** briefly: commits to publish, files changed, merge status vs main, check results, and findings ranked by severity. If anything is blocking (conflicts, failing checks, real bugs), stop and ask how to proceed instead of pushing.
+**f. Report** briefly: commits to publish, files changed, merge status vs main, check results, and findings ranked by severity. Reviewer agents end with a verdict: DO NOT SHIP (a blocking finding), SHIP WITH FIXES (an important one: fix it first), SHIP (nits only). If anything is blocking (conflicts, failing checks, real bugs), stop and ask how to proceed instead of pushing.
 
 **g. Publish** (only after a clean review):
 

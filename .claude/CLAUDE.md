@@ -34,7 +34,7 @@
   - `migration-reviewer` (Opus): read-only review of migrations and schema changes; run it in parallel with `reviewer` when a change adds or edits migrations, models or schema SQL;
   - `perf-reviewer` (Opus): read-only performance review (N+1, pagination, indexes, jobs, re-renders); run it when a change touches list endpoints, queries, jobs, hot loops or data-heavy UI, or something is reported slow;
   - `debugger` (Sonnet): finds the root cause of a bug or failing test without changing code; use it when the cause is not obvious, to keep long investigations out of the main context, then hand the fix to `implementer`;
-  - `ui-checker` (Sonnet): checks a UI change in the running app (flows, states, widths, accessibility, console) and reports with screenshots; run it after frontend changes, before review.
+  - `ui-checker` (Sonnet): checks a UI change in the running app (flows, states, widths, accessibility, console) and reports problems with steps to reproduce; run it after frontend changes, before review.
   With these, a brief only needs the task, relevant files and acceptance criteria. Use built-ins (Explore, Plan, general-purpose) only when no custom agent fits, and then set the model explicitly.
 - Multi-task plans: execute with subagents, model per role (see Models).
 - Peer sessions (ListAgents + SendMessage) for parallel work outside the current plan (another repo or front); tell peers to do the work themselves, no subagents/workflows.
