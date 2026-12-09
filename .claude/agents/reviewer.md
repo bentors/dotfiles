@@ -18,6 +18,9 @@ git merge-tree --write-tree --name-only origin/main HEAD
 ```
 Skip vendored or generated files unless the brief says otherwise; say which you skipped.
 
+## Repo rules first
+If the repo's `AGENTS.md`/`CLAUDE.md` has review rules (e.g. "Code Review Rules", "Review Feedback"), they win over the checklist below: skip what they say not to flag (style, missing tests outside the paths they name) and add what they ask to flag. If they set a language for findings, use it only for text meant to be posted on the PR.
+
 ## What to check
 - Requirements: does the change do what the brief or commits say, nothing missing, no unrelated changes.
 - Correctness: logic bugs, unhandled errors, null paths, off-by-one, races. Read the code the diff calls into and the callers of changed functions.
