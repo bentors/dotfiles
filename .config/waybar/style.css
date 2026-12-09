@@ -10,7 +10,7 @@ window#waybar {
 }
 
 /* cada módulo é uma "pílula" separada */
-#custom-menu, #workspaces, #island, #tray, #cpu, #memory, #network, #bluetooth,
+#custom-menu, #workspaces, #island, #tray, #cpu, #memory, #network, #bluetooth, #pulseaudio,
 #custom-browser, #custom-spotify, #custom-terminal, #custom-settings, #battery, #custom-quick {
     background: #0a0a0a;
     border: 1px solid #27272a;
@@ -21,7 +21,7 @@ window#waybar {
 }
 
 #custom-browser:hover, #custom-spotify:hover, #custom-terminal:hover, #custom-settings:hover,
-#custom-quick:hover, #network:hover, #bluetooth:hover, #battery:hover {
+#custom-quick:hover, #network:hover, #bluetooth:hover, #battery:hover, #pulseaudio:hover {
     border-color: alpha(#ac4bff, 0.5);
     color: #d9b3ff;
 }
@@ -138,3 +138,5 @@ window#waybar {
     margin: 1px 2px 1px 2px;
     padding: 0;
 }
+#pulseaudio { color: #e4e4e7; }
+#pulseaudio.muted { color: #52525b; }

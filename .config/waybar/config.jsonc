@@ -8,7 +8,7 @@
     "margin-right": 8,
     "modules-left": ["custom/menu", "hyprland/workspaces", "cpu", "memory"],
     "modules-center": ["group/island"],
-    "modules-right": ["tray", "bluetooth", "network", "custom/browser", "custom/spotify", "custom/terminal", "custom/settings", "battery", "custom/quick"],
+    "modules-right": ["tray", "pulseaudio", "bluetooth", "network", "custom/browser", "custom/spotify", "custom/terminal", "custom/settings", "battery", "custom/quick"],
     "custom/menu": {
         "format": "",
         "tooltip": false,
@@ -71,6 +71,17 @@
         "size": 28,
         "interval": 1,
         "on-click": "hyprctl dispatch focuswindow class:Spotify"
+    },
+    // volume da saida padrao: clique abre o mixer (volume por app), scroll ajusta, direito muta
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": " mudo",
+        "format-icons": { "headphone": "", "headset": "", "default": ["", "", ""] },
+        "scroll-step": 5,
+        "max-volume": 100,
+        "tooltip-format": "{desc}",
+        "on-click": "pavucontrol -t 1",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
     // icone so, no mesmo padrao da rede; o do blueman na bandeja foi desligado
     // (gsettings org.blueman.general plugin-list ['!StatusNotifierItem'])
