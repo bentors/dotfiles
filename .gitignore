@@ -17,6 +17,7 @@ __pycache__/
 !.claude/settings.json
 !.claude/statusline.sh
 !.claude/agents/
+!.claude/hooks/
 !.claude/skills/
 .claude/skills/*
 !.claude/skills/git-workflow/
