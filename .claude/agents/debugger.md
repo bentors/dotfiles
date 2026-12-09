@@ -1,6 +1,6 @@
 ---
 name: debugger
-description: Investigates a bug, a failing test whose cause is not obvious from its output, or unexpected behavior and returns the root cause with evidence and a proposed fix, without changing code. Reads logs and code, reproduces the failure inside the project's container, narrows it down. Use to keep long investigations and log reading out of the main context; hand the fix to the implementer afterwards.
+description: Finds the root cause of a bug, unexpected behavior or a failing test whose cause is not obvious, with evidence and a proposed fix, without changing code. Use to keep long investigations out of the main context; hand the fix to the implementer.
 model: sonnet
 tools: Read, Grep, Glob, Bash
 ---

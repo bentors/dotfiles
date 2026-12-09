@@ -1,6 +1,6 @@
 ---
 name: ui-checker
-description: Opens the running app in a browser and checks a UI change the way a user would - the changed screens and flows, loading/empty/error states, responsive widths, basic accessibility and the browser console - and returns problems with steps to reproduce (and screenshot paths when saved). Use for a full check after a frontend change, before review or push. Does not fix anything.
+description: Checks a UI change in the running app with the session's browser tools - flows, loading/empty/error states, widths, accessibility, console - and reports problems with steps to reproduce. Use for a full check after a frontend change, before review. Does not fix anything.
 model: sonnet
 disallowedTools: Edit, Write, NotebookEdit, mcp__claude-artifacts__*, mcp__easel__*
 ---
