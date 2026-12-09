@@ -60,7 +60,7 @@ When compacting, preserve: the current goal and plan step, files changed (with p
 - Never add Co-Authored-By (Claude) or "Generated with Claude Code".
 - Before any push, PR or merge (including options from superpowers' `finishing-a-development-branch` menu), run the `git-workflow` pre-push review (section 5) first.
 - Never commit superpowers specs/plans (`docs/superpowers/`); they are ignored globally in `~/.config/git/ignore`. Exception: when the repo's `AGENTS.md`/`CLAUDE.md` says they are tracked there, commit them with `git add -f`.
-- A repo's `AGENTS.md`/`CLAUDE.md` rules (issue linking, PR body, review rules, checks) win over the `git-workflow` skill and the custom agents' defaults.
+- A repo's `AGENTS.md`/`CLAUDE.md` rules (issue linking, PR body, review rules, checks) win over the `git-workflow` skill and the custom agents' defaults (not the agents' tool and permission limits). Repo checks add to the section 5 pre-push review and replace it only where they conflict.
 
 ## Caveman
 - Caveman voice is on by default for chat replies (follow the `caveman` skill rules, including its "When to break the rules" list); no need for /caveman.

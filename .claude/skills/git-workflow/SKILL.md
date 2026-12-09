@@ -12,7 +12,7 @@ The user wants a predictable, reviewable git history that is entirely theirs. Fo
 3. **Everything is authored by the user, and only the user.** No AI or agent attribution anywhere.
 4. **Everything is in English and follows Conventional Commits 1.0.0.**
 
-The repo's own conventions (its `AGENTS.md`/`CLAUDE.md` and the team standards they point to) win over this skill wherever they differ: issue-first work, `Refs #<n>` in commit bodies, PR body layout, pre-push checks. This skill's rules 1–3 (no work on `main`, no publishing without a request, no AI attribution) always stay.
+The repo's own conventions (its `AGENTS.md`/`CLAUDE.md` and the team standards they point to) win over this skill wherever they differ: issue-first work, `Refs #<n>` in commit bodies, PR body layout, extra pre-push checks (added to section 5, replacing it only where they conflict). This skill's rules 1–3 (no work on `main`, no publishing without a request, no AI attribution) always stay.
 
 ## 1. Authorship (non-negotiable)
 
