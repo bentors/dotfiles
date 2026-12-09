@@ -28,7 +28,9 @@
   - `implementer` (Sonnet): implementation and fixes from a brief;
   - `test-runner` (Haiku): run tests/lint/build, return only failures;
   - `code-searcher` (Haiku): read-only lookups and flow tracing;
-  - `reviewer` (Opus): read-only final review before push/PR and of delegated work.
+  - `reviewer` (Opus): read-only final review before push/PR and of delegated work;
+  - `security-reviewer` (Opus): read-only security review; run it in parallel with `reviewer` when a change touches auth, user/customer data, public endpoints, file handling or dependencies, or when `reviewer` asks for it;
+  - `doc-writer` (Sonnet): updates README/CHANGELOG/docs/vault notes to match a change, or writes a doc from a brief; run it when `reviewer` flags stale docs or a change alters how something is used.
   With these, a brief only needs the task, relevant files and acceptance criteria. Use built-ins (Explore, Plan, general-purpose) only when no custom agent fits, and then set the model explicitly.
 - Multi-task plans: execute with subagents, model per role (see Models).
 - Peer sessions (ListAgents + SendMessage) for parallel work outside the current plan (another repo or front); tell peers to do the work themselves, no subagents/workflows.
@@ -58,6 +60,7 @@ When compacting, preserve: the current goal and plan step, files changed (with p
   (never `git checkout -b <name> origin/main`). Verify with `git branch -vv` (no upstream).
 - First push: `git push -u origin <name>`.
 - Never add Co-Authored-By (Claude) or "Generated with Claude Code".
+- The `git-guard` hook (`~/.claude/hooks/git-guard.py`) blocks pushes to main/master, AI attribution trailers, `git checkout -b ... origin/...` and non-Conventional commit subjects, and asks before push, `gh pr create` and `gh pr merge`. If it blocks a repo's legitimate convention, tell me instead of working around it.
 - Before any push, PR or merge (including options from superpowers' `finishing-a-development-branch` menu), run the `git-workflow` pre-push review (section 5) first.
 - Never commit superpowers specs/plans (`docs/superpowers/`); they are ignored globally in `~/.config/git/ignore`. Exception: when the repo's `AGENTS.md`/`CLAUDE.md` says they are tracked there, commit them with `git add -f`.
 - A repo's `AGENTS.md`/`CLAUDE.md` rules (issue linking, PR body, review rules, checks) win over the `git-workflow` skill and the custom agents' defaults (not the agents' tool and permission limits). Repo checks add to the section 5 pre-push review and replace it only where they conflict.

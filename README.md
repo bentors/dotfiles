@@ -183,7 +183,7 @@ That reload does not restart the `exec-once` daemons: after editing
 ## Claude Code
 
 `stow .` links everything in `.claude/` except `settings.json`, which holds only portable keys
-(theme, model, status line, attribution off, env, plugins and marketplaces); the install block
+(theme, model, status line, attribution off, env, plugins and marketplaces, the git-guard hook); the install block
 copies it with `cp --update=none` on a fresh machine. If `~/.claude/settings.json` already exists,
 merge it in instead of overwriting. The status line needs `jq`; it also forwards
 its input to `~/.orca/agent-hooks/claude-statusline.sh` when that file exists
@@ -193,7 +193,18 @@ and `/plugin install ponytail@ponytail`.
 Credentials, history, memory and machine-specific hooks are never committed.
 
 - `.claude/agents/`: subagents with a pinned model per role (`implementer`,
-  `test-runner`, `code-searcher`, `reviewer`). `stow` links them file by file.
+  `test-runner`, `code-searcher`, `reviewer`, `security-reviewer`, `doc-writer`).
+  `stow` links them file by file.
+- `.claude/hooks/git-guard.py`: `PreToolUse` hook on Bash that blocks pushes to
+  `main`/`master`, AI attribution trailers, `git checkout -b <name> origin/...`
+  and non-Conventional commit subjects, and asks before any other push,
+  `gh pr create` or `gh pr merge`. It checks only commands that start a shell
+  segment, so text that merely mentions git (heredoc bodies, quoted strings,
+  `echo`, `grep`) passes; `bash -c`, `eval`, scripts and git aliases are not
+  looked into, so it is a guard against slips, not a sandbox. If it crashes it
+  asks instead of letting the command through. Needs `python3`;
+  `git-guard.py --self-test` checks the rules. An existing `~/.claude/settings.json` needs the
+  `hooks.PreToolUse` entry merged in.
 - `.claude/skills/`: `git-workflow` plus the superpowers process skills, vendored
   (MIT, see `SUPERPOWERS-LICENSE`) with the plugin disabled to skip its
   SessionStart context injection. Refresh by copying upstream `skills/` into
