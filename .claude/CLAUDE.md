@@ -60,6 +60,7 @@ When compacting, preserve: the current goal and plan step, files changed (with p
 ## Git
 - Commits (and staging) are allowed during the work without asking.
 - Never push, open PRs, merge or deploy unless explicitly asked.
+- Before pushing to a branch that already has a PR, check the PR state (`gh pr view <branch> --json state,mergedAt`). If it is merged or closed, don't push there: cherry-pick the commits onto a new branch from `origin/main` and open a new PR (pushing to a merged PR's branch strands the commits outside `main`).
 - New branch: `git fetch origin && git switch -c <name> --no-track origin/main`
   (never `git checkout -b <name> origin/main`). Verify with `git branch -vv` (no upstream).
 - First push: `git push -u origin <name>`.
