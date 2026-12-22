@@ -34,9 +34,10 @@ workspaces read `01 02 03 …` like the portfolio's numbered sections.
 | Path | What it is |
 |---|---|
 | `.config/hypr/` | Hyprland, hyprlock and hypridle configs, plus volume/backlight/wallpaper scripts |
+| `.config/hypr/scripts/dim-monitors` | Keeps windows on the focused monitor opaque and fades the others (0.85, terminals 0.75) |
 | `.config/waybar/` | Bar config and style, and the dynamic island: clock, equalizer, album art ring |
 | `.config/waybar/scripts/player-panel.py` | GTK4 Spotify panel that opens on hover over the island |
-| `.config/kitty/` | Translucent near-black terminal with the palette as its ANSI colors |
+| `.config/kitty/` | Opaque near-black terminal with the palette as its ANSI colors |
 | `.config/fastfetch/` | Fetch on terminal start, Ubuntu logo in purple |
 | `.config/cava/` | Terminal audio visualizer with a purple to emerald gradient |
 | `.config/vicinae/` | Launcher settings (`Super+Space`), Geist Mono and the `bento` theme |
