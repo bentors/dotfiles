@@ -218,8 +218,7 @@ in this session — not inferred from the diff looking right:
 - Every `Expected:` line in the brief was compared against real output.
 - Every deviation from the brief has a `Ruling:` line in the ledger.
 
-**REQUIRED SUB-SKILL:** verification-before-completion governs
-the claim. If any item is missing, the task is not complete: finish it.
+If any item is missing, the task is not complete: finish it.
 
 ### 4. Complete the task
 
