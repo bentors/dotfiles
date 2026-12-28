@@ -212,7 +212,8 @@ Credentials, history, memory and machine-specific hooks are never committed.
   (MIT, see `SUPERPOWERS-LICENSE`) with the plugin disabled to skip its
   SessionStart context injection. Refresh by copying upstream `skills/` into
   `~/dotfiles/.claude/skills/` and running `stow .` (new files become links);
-  `using-superpowers/SKILL.md` stays out on purpose (it is gitignored), and new
+  `using-superpowers/SKILL.md` and `verification-before-completion/` stay out on
+  purpose (both are gitignored; don't copy them back), and new
   upstream skill folders need a `!` line in `.gitignore`.
 
 Not versioned, reinstalled by their own tools:

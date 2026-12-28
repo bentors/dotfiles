@@ -14,29 +14,21 @@
 - Ponytail is the default for coding tasks: smallest complete change, no over-engineering.
 - Superpowers process skills are vendored as personal skills in `dotfiles/.claude/skills` (plugin disabled to drop its SessionStart injection; refresh by re-copying from upstream). Use them only where they pay off, not the "1% rule":
   - `brainstorming` + `writing-plans` for new features or large changes;
-  - `subagent-driven-development` to execute multi-task plans (see Delegation);
+  - `subagent-driven-development` for multi-task plans whose tasks are worth delegating (see Delegation);
   - `systematic-debugging` for bugs and failing tests;
-  - `test-driven-development` when changing behavior in a project with tests;
-  - `verification-before-completion` before claiming anything is done.
+  - `test-driven-development` when changing behavior in a project with tests.
   Trivial questions, small edits and config are done directly, without process skills.
 - `run` for a quick look at UI/app changes in the real app (full check before review: `ui-checker`); `frontend-design` for new UI; `claude-api` for LLM/Anthropic code.
 - Worktrees (`using-git-worktrees`, EnterWorktree) only when I ask.
 
 ## Delegation
-- Do trivial work directly.
-- Prefer the custom agents in `~/.claude/agents`, which pin model, tools, rules and report format:
-  - `implementer` (Sonnet): implementation and fixes from a brief;
-  - `test-runner` (Haiku): run tests/lint/build, return only failures;
-  - `code-searcher` (Haiku): read-only lookups and flow tracing;
-  - `reviewer` (Opus): read-only final review before push/PR and of delegated work;
-  - `security-reviewer` (Opus): read-only security review; run it in parallel with `reviewer` when a change touches auth, user/customer data, public endpoints, file handling or dependencies, or when `reviewer` asks for it;
-  - `doc-writer` (Sonnet): updates README/CHANGELOG/docs/vault notes to match a change, or writes a doc from a brief; run it when `reviewer` flags stale docs or a change alters how something is used;
-  - `migration-reviewer` (Opus): read-only review of migrations and schema changes; run it in parallel with `reviewer` when a change adds or edits migrations, models or schema SQL;
-  - `perf-reviewer` (Opus): read-only performance review (N+1, pagination, indexes, jobs, re-renders); run it when a change touches list endpoints, queries, jobs, hot loops or data-heavy UI, or something is reported slow;
-  - `debugger` (Sonnet): finds the root cause of a bug or failing test without changing code; use it when the cause is not obvious, to keep long investigations out of the main context, then hand the fix to `implementer`;
-  - `ui-checker` (Sonnet): checks a UI change in the running app (flows, states, widths, accessibility, console) and reports problems with steps to reproduce; run it after frontend changes, before review.
-  With these, a brief only needs the task, relevant files and acceptance criteria. Use built-ins (Explore, Plan, general-purpose) only when no custom agent fits, and then set the model explicitly.
-- Multi-task plans: execute with subagents, model per role (see Models).
+- Delegate when the work splits into independent pieces big enough to repay a subagent's start-up reading, or to keep large output out of the main context. Otherwise do it directly, including small tasks inside a plan.
+- Prefer the custom agents in `~/.claude/agents`: they pin model, tools, rules and report format, so a brief only needs the task, relevant files and acceptance criteria. Use built-ins (Explore, Plan, general-purpose) only when no custom agent fits, and then set the model explicitly.
+- How they combine:
+  - `debugger` finds the cause, then `implementer` fixes it;
+  - `ui-checker` runs after frontend changes, before review;
+  - `reviewer` runs before push/PR; `security-reviewer`, `migration-reviewer` and `perf-reviewer` run in parallel with it when the change matches their description, or when `reviewer` asks for one;
+  - `doc-writer` runs when `reviewer` flags stale docs or a change alters how something is used.
 - Peer sessions (ListAgents + SendMessage) for parallel work outside the current plan (another repo or front); tell peers to do the work themselves, no subagents/workflows.
 - "N agentes disponíveis" = already-running Claude sessions, not spawn capacity.
 - When I am the peer receiving work: do it directly, never spawn subagents.
@@ -50,9 +42,10 @@
 ## Compact instructions
 When compacting, preserve: the current goal and plan step, files changed (with paths), commands used to build/test, decisions made and why, open issues and next steps, branch name and commit state. Drop long tool outputs, file dumps and resolved dead ends.
 
-## Reviewing delegated work
-- Review every delegated result: check requirements, inspect diffs, run tests.
-- An agent saying "done/working" is not verification. I own the final result.
+## Verifying work
+- For each delegated result, check the diff against the requirements; the agent's own report is not evidence. I own the final result.
+- Run the full test suite once at the end of the plan, not again after every delegated task. Test earlier when a later task builds on a risky one.
+- When reporting something as done, name the check that ran and its result. If none ran, say so.
 
 ## Commands
 - Run project commands (build, test, dev server, migrations) inside the project's Docker container, unless the project doesn't use Docker. Check docker-compose.yml/compose.yaml or ask.
@@ -70,10 +63,6 @@ When compacting, preserve: the current goal and plan step, files changed (with p
 - Never commit superpowers specs/plans (`docs/superpowers/`); they are ignored globally in `~/.config/git/ignore`. Exception: when the repo's `AGENTS.md`/`CLAUDE.md` says they are tracked there, commit them with `git add -f`.
 - A repo's `AGENTS.md`/`CLAUDE.md` rules (issue linking, PR body, review rules, checks) win over the `git-workflow` skill and the custom agents' defaults (not the agents' tool and permission limits). Repo checks add to the section 5 pre-push review and replace it only where they conflict.
 
-## Caveman
-- Caveman voice is on by default for chat replies (follow the `caveman` skill rules, including its "When to break the rules" list); no need for /caveman.
-- Use normal prose for anything persisted or read by others: commits, PR titles/bodies, docs, reports, performance-review and LinkedIn/portfolio text, memory files, messages to third parties.
-- Also use normal prose when asking me a question, confirming an irreversible action, giving a security warning, or when I ask for a detailed explanation.
-- "stop caveman" / "normal mode" turns it off for the session.
+## Compressed Bash output
 - The caveman shrink-hook compresses Bash output. When output shows "elided (caveman)" or a `<<ccr:...>>` handle and the omitted part matters for a decision or edit, recover it with `caveman_retrieve` before acting.
 - Read files I am about to edit with the Read tool, not `cat`/`sed` (Read is not compressed).
