@@ -34,7 +34,6 @@ __pycache__/
 !.claude/skills/using-superpowers/
 # only references/ is vendored: its SKILL.md is the bootstrap dropped on purpose
 .claude/skills/using-superpowers/SKILL.md
-!.claude/skills/verification-before-completion/
 !.claude/skills/writing-plans/
 !.claude/skills/writing-skills/
 !.claude/skills/SUPERPOWERS-LICENSE
